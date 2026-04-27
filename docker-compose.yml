@@ -1,0 +1,14 @@
+services:
+  phone-logger:
+    build: .
+    container_name: phone-logger
+    ports:
+      - "5001:5001"
+    volumes:
+      # Set PHONE_LOGGER_DATA to an absolute path on the host. Defaults to
+      # ./data for local development; override in production so the data
+      # never lives inside the source checkout.
+      - "${PHONE_LOGGER_DATA:-./data}:/app/data"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
